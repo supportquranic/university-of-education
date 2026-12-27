@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>UE Website — User Flow &amp; Homepage Structure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #fafafa;
+      --ink: #0a0a0a;
+      --muted: #6b7280;
+      --subtle: #9ca3af;
+      --border: #ededed;
+      --dot-blue: #3b82f6;
+      --dot-line: #cbd5e1;
+      --radius: 20px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      letter-spacing: -0.015em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 1120px;
+      margin-inline: auto;
+    }
+
+    /* Section 1: Decisions & Cleanup Table (Before Hero) */
+    .decisions-section {
+      padding: 4rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .decisions-intro {
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .decisions-intro h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.6rem;
+    }
+
+    .decisions-intro p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    .plan-table th {
+      background: #f7f8fa;
+      padding: 0.95rem 1.15rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #112544;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plan-table td {
+      padding: 0.95rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      vertical-align: top;
+    }
+
+    .plan-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .plan-table td strong {
+      color: var(--ink);
+    }
+
+    .tbl-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.5rem;
+      border-radius: 5px;
+      border: 1px solid #e2e7ef;
+      background: #f7f8fa;
+      color: #112544;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .table-wrap {
+        overflow-x: auto;
+      }
+    }
+
+    /* Section 2: Low-Fidelity Proportional Wireframe */
+    .wire-section {
+      padding: 5rem 0 6rem;
+    }
+
+    .wire-header {
+      max-width: 640px;
+      margin-bottom: 3rem;
+    }
+
+    .wire-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.65rem;
+    }
+
+    .wire-header p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .wf-canvas {
+      background: transparent;
+    }
+
+    .wf-band {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .wf-band:last-child {
+      border-bottom: 0;
+    }
+
+    .wf-band-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Wireframe Hero + Navbar */
+    .wf-hero-box {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      min-height: 460px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem 1.75rem 2.5rem;
+      position: relative;
+    }
+
+    .wf-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px dashed var(--dot-line);
+      flex-wrap: wrap;
+    }
+
+    .wf-logo-box {
+      border: 1.5px dashed var(--ink);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #ffffff;
+    }
+
+    .wf-nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .wf-cta-group {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .wf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1.5px solid var(--ink);
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #ffffff;
+    }
+
+    .wf-btn.is-dark {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .wf-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .wf-hero-text h3 {
+      font-size: 2rem;
+      line-height: 1.15;
+      margin: 0.45rem 0 0.75rem;
+    }
+
+    .wf-hero-text p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+      max-width: 400px;
+    }
+
+    .wf-img-box {
+      border: 1.5px dashed var(--dot-line);
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--subtle);
+      font-size: 0.78rem;
+    }
+
+    .wf-img-box strong {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .wf-img-hero { min-height: 260px; }
+    .wf-img-portrait { height: 180px; margin-bottom: 0.9rem; }
+    .wf-img-card { height: 170px; margin-bottom: 0.85rem; }
+    .wf-img-banner { min-height: 230px; margin-bottom: 1.25rem; }
+
+    /* Wireframe Search Bar */
+    .wf-search-bar {
+      display: grid;
+      grid-template-columns: 1.6fr 0.7fr 0.7fr auto;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .wf-input {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .wf-input svg {
+      flex-shrink: 0;
+      color: var(--subtle);
+    }
+
+    /* Wireframe Grids */
+    .wf-grid {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .wf-2 { grid-template-columns: repeat(2, 1fr); }
+    .wf-3 { grid-template-columns: repeat(3, 1fr); }
+    .wf-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .wf-card {
+      background: #f7f8fa;
+      border: 1px solid #eef1f5;
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .wf-card:hover {
+      border-color: #112544;
+      transform: translateY(-2px);
+    }
+
+    .wf-tag {
+      align-self: flex-start;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #112544;
+      background: #ffffff;
+      border: 1px solid #e2e7ef;
+      padding: 0.24rem 0.55rem;
+      border-radius: 5px;
+      margin-bottom: 0.9rem;
+    }
+
+    .wf-card h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: #111827;
+    }
+
+    .wf-card p {
+      margin: 0 0 1.15rem;
+      font-size: 0.82rem;
+      color: #4b5563;
+      flex-grow: 1;
+    }
+
+    .wf-more {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #112544;
+    }
+
+    .wf-stat-num {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #111827;
+      margin-bottom: 0.2rem;
+    }
+
+    .wf-tabs-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .wf-tabs {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .wf-tab {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      background: var(--surface-soft);
+    }
+
+    .wf-tab.is-active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .wf-footer-band {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .wf-mobile-menu {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PART 1: REDESIGN DECISIONS TABLE (WHAT WE USED, CLEANED, MOVED TO FOOTER & WHY) -->
+  <section class="decisions-section">
+    <div class="container">
+      <div class="decisions-intro">
+        <h1>UE Website Redesign — Architecture &amp; Cleanup Plan</h1>
+        <p>
+          Summary of what we kept from <strong>ue.edu.pk</strong>, what new ideas we added, what we cleaned from the 11-tab navbar, and what we moved to the footer—along with the reasoning for each decision.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Item / Section</th>
+              <th>Action Taken</th>
+              <th>Why (UX &amp; Redesign Goal)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tbl-badge">Utility Bar</span></td>
+              <td><strong>UMS Portal, LMS, UE Email, Central Library, Alumni, Contact</strong></td>
+              <td><strong>Placed in Top Utility Bar</strong> above main navbar (ASU / Stanford pattern)</td>
+              <td>Keeps frequently used student &amp; faculty systems 1-click accessible without crowding the 6 main categories.</td>
+            </tr>
+            <tr>
+              <td><span class="tbl-badge">Navbar</span></td>
+              <td><strong>About UE, Academic, Admissions, Examination, ORIC</strong></td>
+              <td><strong>Consolidated into 6 Main Categories:</strong> <code>About UE</code>, <code>Academics</code>, <code>Admissions</code>, <code>Examination</code>, <code>Research &amp; Campus Life</code>, <code>News</code></td>
+              <td>Eliminates the cluttered 11-item bar while preserving every key academic and examination journey.</td>
+            </tr>
+            <tr>
+              <td><span class="tbl-badge">Moved to Footer</span></td>
+              <td><strong>Careers, RTI, QEC, Advertisements, Downloads, Rules &amp; Regulations, Community Services</strong></td>
+              <td><strong>Moved out of top Navbar</strong> into the Footer directory</td>
+              <td>Compliance/admin items stay accessible in the footer without cluttering the header.</td>
+            </tr>
+            <tr>
+              <td><span class="tbl-badge">Linked Only</span></td>
+              <td><strong>23 Admin Offices</strong> (Auditor, Purchase, Security, etc.), <strong>UMS, LMS, Eval Portals, Library OPAC, Policy PDFs</strong></td>
+              <td><strong>Skipped from Redesign</strong>; kept as direct external links in Footer / Utility</td>
+              <td>Internal technical apps and admin office pages don't belong in a public showcase prototype.</td>
+            </tr>
+            <tr>
+              <td><span class="tbl-badge">Kept &amp; Upgraded</span></td>
+              <td><strong>Hero, 5 Divisions, 9 Campuses, Central Library, PhD Defenses &amp; News</strong></td>
+              <td><strong>Used real UE photos &amp; content</strong> in modern card/tab layouts</td>
+              <td>Showcases UE's real scale across Punjab without cluttered HTML tables or broken spacing.</td>
+            </tr>
+            <tr>
+              <td><span class="tbl-badge">New Stats</span></td>
+              <td><strong>29,732+ Students (57.5% Female), 10,296 Graduates, 527+ Faculty, Top 25 Ranking</strong></td>
+              <td><strong>Added to "UE at a Glance"</strong> stat cards</td>
+              <td>Turns buried enrollment tables into high-impact social proof for parents and prospective students.</td>
+            </tr>
+            <tr>
+              <td><span class="tbl-badge">New Idea</span></td>
+              <td><strong>Interactive Program Finder, Achievers &amp; Alumni Stories, Scholarships (UEMBS, PEEF, Ehsaas), Campus Life</strong></td>
+              <td><strong>Added as dedicated Homepage sections</strong></td>
+              <td>Matches top university benchmarks (career outcomes, 1-click degree search, affordability, and student culture).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 1.75rem;">
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Design System Element</th>
+              <th>Specification (Ma'am's Review + UE Brand)</th>
+              <th>Rule / Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tbl-badge">Typography</span></td>
+              <td><strong style="font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;">Playfair Display</strong> (Headings) + <strong>Inter</strong> (Body &amp; UI)</td>
+              <td>Editorial serif authority for H1–H3 titles paired with crisp sans-serif readability for body, stats, and navigation.</td>
+            </tr>
+            <tr>
+              <td><span class="tbl-badge">Color System</span></td>
+              <td>
+                <strong>UE Brand Green (#2B5740) • 100–900 Shade Scale:</strong><br />
+                <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+                  <span style="background:#DCECE3;color:#102219;padding:3px 7px;border-radius:4px;font-size:0.72rem;font-weight:600;">100 #DCECE3</span>
+                  <span style="background:#B9D8C7;color:#102219;padding:3px 7px;border-radius:4px;font-size:0.72rem;font-weight:600;">200 #B9D8C7</span>
+                  <span style="background:#8ABDA3;color:#102219;padding:3px 7px;border-radius:4px;font-size:0.72rem;font-weight:600;">300 #8ABDA3</span>
+                  <span style="background:#5B9D7D;color:#ffffff;padding:3px 7px;border-radius:4px;font-size:0.72rem;font-weight:600;">400 #5B9D7D</span>
+                  <span style="background:#3D7C5E;color:#ffffff;padding:3px 7px;border-radius:4px;font-size:0.72rem;font-weight:600;">500 #3D7C5E</span>
+                  <span style="background:#2B5740;color:#ffffff;padding:3px 7px;border-radius:4px;font-size:0.72rem;font-weight:600;">600 #2B5740 (Brand)</span>
+                  <span style="background:#224533;color:#ffffff;padding:3px 7px;border-radius:4px;font-size:0.72rem;font-weight:600;">700 #224533</span>
+                  <span style="background:#1A3527;color:#ffffff;padding:3px 7px;border-radius:4px;font-size:0.72rem;font-weight:600;">800 #1A3527</span>
+                  <span style="background:#102219;color:#ffffff;padding:3px 7px;border-radius:4px;font-size:0.72rem;font-weight:600;">900 #102219</span>
+                </div>
+              </td>
+              <td><strong>60–30–10 Distribution:</strong><br />60% White/Neutral (#FFFFFF / #F7F9F8), 30% UE Green shades, 10% High-contrast CTAs &amp; Warm Gold (#C89B3C) accents.</td>
+            </tr>
+            <tr>
+              <td><span class="tbl-badge">Benchmarks</span></td>
+              <td><strong>asu.edu</strong> &amp; <strong>stanford.edu</strong></td>
+              <td>Two-tier header (Utility Bar + 6-item Nav), scannable Fast Facts, Program Finder, and Stories of Excellence.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: LOW-FIDELITY PROPORTIONAL HOMEPAGE WIREFRAME -->
+  <section class="wire-section">
+    <div class="container">
+      <div class="wire-header">
+        <h2>Homepage Wireframe Sketch</h2>
+        <p>
+          Full structural layout in real proportions—showing the navbar, logo placement, search bar, hero, and image-card sizes with zero final styling or photos.
+        </p>
+      </div>
+
+      <div class="wf-canvas">
+        <!-- 01. NAVBAR & HERO -->
+        <div class="wf-band">
+          <span class="wf-band-label">01. Two-Tier Header (Utility Bar + 6-Category Navbar) &amp; Hero</span>
+          <div class="wf-hero-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;color:var(--muted);padding-bottom:0.75rem;margin-bottom:0.75rem;border-bottom:1px solid var(--border);">
+              <span><strong>Quick Portals:</strong> UMS Portal &bull; LMS &bull; UE Email &bull; Central Library</span>
+              <span>Alumni &bull; Contact Us</span>
+            </div>
+            <div class="wf-navbar">
+              <div class="wf-logo-box">[ UE Logo ]</div>
+              <div class="wf-nav-links">
+                <span>About UE</span>
+                <span>Academics</span>
+                <span>Admissions</span>
+                <span>Examination</span>
+                <span>Research &amp; Campus Life</span>
+                <span>News</span>
+              </div>
+              <div class="wf-cta-group">
+                <span class="wf-btn is-dark">Admissions 2027</span>
+                <span class="wf-btn is-dark">&nearr;</span>
+              </div>
+              <span class="wf-mobile-menu">[ &#9776; Menu ]</span>
+            </div>
+
+            <div class="wf-hero-inner">
+              <div class="wf-hero-text">
+                <small>ESTABLISHED 2002 &bull; PUNJAB</small>
+                <h3>Shape Your Future<br />at UE Lahore</h3>
+                <p>Discover undergraduate, graduate, and PhD programs across 9 constituent campuses and 5 specialized academic divisions.</p>
+                <span class="wf-btn is-dark">Explore Programs &nearr;</span>
+              </div>
+
+              <div class="wf-img-box wf-img-hero">
+                <strong>[ Hero Background Image — Full Viewport ]</strong>
+                Slide 1: Campus Architecture Photo (Township Campus)<br />
+                Slide 2: 12th Convocation Photo (10,296 Graduates)<br />
+                (Includes &lt; &gt; slide buttons at bottom-right)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02. PROGRAM FINDER SEARCH BAR -->
+        <div class="wf-band">
+          <span class="wf-band-label">02. Interactive Program Finder (Search Bar)</span>
+          <div class="wf-search-bar">
+            <div class="wf-input">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Search degree program (e.g. Computer Science, B.Ed, Physics)...</span>
+            </div>
+            <div class="wf-input">Level: BS / MS / PhD &darr;</div>
+            <div class="wf-input">Campus: All 9 Campuses &darr;</div>
+            <span class="wf-btn is-dark">Search</span>
+          </div>
+          <div class="wf-grid wf-4">
+            <div class="wf-card">
+              <span class="wf-tag">Discipline</span>
+              <h4>CS &amp; Information Tech</h4>
+              <p>BS, MS, and PhD programs in Computer Science &amp; Software Engineering.</p>
+              <span class="wf-more">Explore Programs &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Discipline</span>
+              <h4>Teacher Education</h4>
+              <p>B.Ed (Hons), M.Phil, and PhD Education across Punjab.</p>
+              <span class="wf-more">Explore Programs &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Discipline</span>
+              <h4>Pure &amp; Natural Sciences</h4>
+              <p>Botany, Chemistry, Physics, Mathematics, and Zoology.</p>
+              <span class="wf-more">Explore Programs &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Discipline</span>
+              <h4>Business &amp; Arts</h4>
+              <p>BBA, MBA, English Linguistics, Urdu, and Economics.</p>
+              <span class="wf-more">Explore Programs &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03. UE AT A GLANCE STATS -->
+        <div class="wf-band">
+          <span class="wf-band-label">03. UE at a Glance — Fast Facts &amp; Stats</span>
+          <div class="wf-grid wf-4">
+            <div class="wf-card">
+              <span class="wf-tag">Enrollment</span>
+              <div class="wf-stat-num">29,732+</div>
+              <h4>Students Enrolled</h4>
+              <p>17,095 Female (57.5%) &bull; 12,637 Male across Punjab.</p>
+              <span class="wf-more">View Demographics &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Convocation</span>
+              <div class="wf-stat-num">10,296</div>
+              <h4>12th Convocation</h4>
+              <p>Graduates awarded degrees at Expo Centre Lahore.</p>
+              <span class="wf-more">Convocation Highlights &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Faculty</span>
+              <div class="wf-stat-num">527+</div>
+              <h4>Faculty Members</h4>
+              <p>285 Male &bull; 242 Female scholars across 5 divisions.</p>
+              <span class="wf-more">Meet Faculty &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Footprint</span>
+              <div class="wf-stat-num">9 &bull; Top 25</div>
+              <h4>Campuses &amp; Ranking</h4>
+              <p>100+ years heritage; Top 6 in Lahore (EduRank).</p>
+              <span class="wf-more">About UE &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04. ACHIEVERS & ALUMNI STORIES -->
+        <div class="wf-band">
+          <span class="wf-band-label">04. Achievers &amp; Alumni Stories ("Where Our Graduates Go")</span>
+          <div class="wf-grid wf-3">
+            <div class="wf-card">
+              <span class="wf-tag">Tech &amp; Startups</span>
+              <div class="wf-img-box wf-img-portrait">
+                <strong>[ Image: Alumni Portrait 1 ]</strong>
+                Professional headshot (BS CS Graduate)
+              </div>
+              <h4>Software Engineer / Founder</h4>
+              <p>1-line quote on how UE's degree and mentorship launched their career.</p>
+              <span class="wf-more">Read Story &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Civil Service &amp; Edu</span>
+              <div class="wf-img-box wf-img-portrait">
+                <strong>[ Image: Alumni Portrait 2 ]</strong>
+                Academic / Office headshot (M.Phil Graduate)
+              </div>
+              <h4>CSS/PMS Qualifier &amp; Lecturer</h4>
+              <p>1-line impact story from UE's Education &amp; Humanities faculty.</p>
+              <span class="wf-more">Read Story &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Global Research</span>
+              <div class="wf-img-box wf-img-portrait">
+                <strong>[ Image: Alumni Portrait 3 ]</strong>
+                Lab / University headshot (PhD Graduate)
+              </div>
+              <h4>International Research Fellow</h4>
+              <p>1-line research milestone and international publication highlight.</p>
+              <span class="wf-more">Read Story &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05. SCHOLARSHIPS & FINANCIAL AID -->
+        <div class="wf-band">
+          <span class="wf-band-label">05. Scholarships &amp; Financial Aid</span>
+          <div class="wf-grid wf-4">
+            <div class="wf-card">
+              <span class="wf-tag">Merit Aid</span>
+              <h4>UEMBS Merit</h4>
+              <p>Semester-wise merit scholarships for top-performing students.</p>
+              <span class="wf-more">Check Eligibility &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Need-Based</span>
+              <h4>10% Need-Based</h4>
+              <p>Dedicated financial aid quota for deserving low-income families.</p>
+              <span class="wf-more">How to Apply &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Provincial</span>
+              <h4>PEEF Scholarships</h4>
+              <p>Punjab Educational Endowment Fund support across all campuses.</p>
+              <span class="wf-more">View Details &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Federal</span>
+              <h4>Ehsaas Aid</h4>
+              <p>Government-backed undergraduate financial assistance program.</p>
+              <span class="wf-more">View Details &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 06. DIVISIONS & CAMPUSES -->
+        <div class="wf-band">
+          <span class="wf-band-label">06. Academic Divisions (5) &amp; Campuses (9)</span>
+          <div class="wf-tabs-row">
+            <strong>Explore Academic Structure</strong>
+            <div class="wf-tabs">
+              <span class="wf-tab is-active">Divisions (5)</span>
+              <span class="wf-tab">Campuses (9)</span>
+            </div>
+          </div>
+          <div class="wf-grid wf-3">
+            <div class="wf-card">
+              <span class="wf-tag">Lahore</span>
+              <div class="wf-img-box wf-img-card">
+                <strong>[ Image: Campus / Division Photo 1 ]</strong>
+                193-DASS.jpg / Township Campus
+              </div>
+              <h4>Division / Campus Title 1</h4>
+              <p>Departments, faculty overview &amp; campus facilities.</p>
+              <span class="wf-more">Explore &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Lahore</span>
+              <div class="wf-img-box wf-img-card">
+                <strong>[ Image: Campus / Division Photo 2 ]</strong>
+                436-dost.jpg / Bank Road Campus
+              </div>
+              <h4>Division / Campus Title 2</h4>
+              <p>Departments, faculty overview &amp; campus facilities.</p>
+              <span class="wf-more">Explore &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Punjab</span>
+              <div class="wf-img-box wf-img-card">
+                <strong>[ Image: Campus / Division Photo 3 ]</strong>
+                387-doe.jpg / Multan Campus
+              </div>
+              <h4>Division / Campus Title 3</h4>
+              <p>Departments, faculty overview &amp; campus facilities.</p>
+              <span class="wf-more">Explore &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 07. FACILITIES & CAMPUS LIFE -->
+        <div class="wf-band">
+          <span class="wf-band-label">07. Facilities &amp; Campus Life</span>
+          <div class="wf-img-box wf-img-banner">
+            <strong>[ Image: Wide Feature Banner — UE Central Library ]</strong>
+            Full-width showcase of Central Library + HEC Digital Library access (01/04)
+          </div>
+          <div class="wf-grid wf-4">
+            <div class="wf-card">
+              <span class="wf-tag">Club</span>
+              <h4>Toastmasters Club</h4>
+              <p>Public speaking, debate &amp; student leadership development.</p>
+              <span class="wf-more">Learn More &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Athletics</span>
+              <h4>Directorate of Sports</h4>
+              <p>Inter-campus tournaments, grounds &amp; fitness facilities.</p>
+              <span class="wf-more">Learn More &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Youth Hub</span>
+              <h4>Kamyab Jawan Markaz</h4>
+              <p>Youth skill development, startups &amp; career counseling.</p>
+              <span class="wf-more">Learn More &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Support</span>
+              <h4>Women Dev &amp; Care</h4>
+              <p>Women Development Centre &amp; Campus Day Care Center.</p>
+              <span class="wf-more">Learn More &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 08. RESEARCH & NEWS -->
+        <div class="wf-band">
+          <span class="wf-band-label">08. Research (ORIC / JRRE) &amp; News Updates</span>
+          <div class="wf-grid wf-2">
+            <div class="wf-card">
+              <span class="wf-tag">Research</span>
+              <h4>ORIC &amp; Research Journal (JRRE)</h4>
+              <p>Office of Research, Innovation &amp; Commercialization + peer-reviewed publications.</p>
+              <span class="wf-more">Read Details &rarr;</span>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">PhD Defense</span>
+              <h4>Latest News &amp; PhD Defenses</h4>
+              <p>4 recent PhD defense notices (Urdu, Management, English, Botany) + All News link.</p>
+              <span class="wf-more">Read Details &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 09. FOOTER -->
+        <div class="wf-footer-band">
+          <span class="wf-band-label">09. Footer (Includes Items Moved from Old Navbar)</span>
+          <div class="wf-grid wf-4">
+            <div class="wf-card">
+              <span class="wf-tag">Column 1</span>
+              <h4>UE Brand &amp; Contact</h4>
+              <p>Logo, mission statement, Campus Directory, Contact Us &amp; Socials.</p>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Column 2</span>
+              <h4>University &amp; Academics</h4>
+              <p>History, Vision, VC Message, Degree Programs, Admissions, Scholarships.</p>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Column 3 • Moved from Nav</span>
+              <h4>Governance &amp; Notices</h4>
+              <p>Careers, RTI, QEC, Advertisements, Downloads, Rules &amp; Regulations, Community Services.</p>
+            </div>
+            <div class="wf-card">
+              <span class="wf-tag">Column 4 • Portals</span>
+              <h4>Internal Portals</h4>
+              <p>UMS, LMS, Evaluation Portals, Central Library OPAC, Employee Portal &amp; Admin Offices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

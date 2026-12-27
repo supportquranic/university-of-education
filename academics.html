@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academics — University of Education, Lahore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-links">
+        <a href="http://ums.ue.edu.pk/" target="_blank" rel="noopener">UMS Portal</a>
+        <a href="http://Lms.ue.edu.pk/" target="_blank" rel="noopener">LMS</a>
+        <a href="http://gmail.ue.edu.pk/" target="_blank" rel="noopener">UE Email</a>
+        <a href="http://centrallibrary.ue.edu.pk:8000/" target="_blank" rel="noopener">Central Library</a>
+      </div>
+      <div class="utility-right">
+        <a href="https://ue.edu.pk/alumni.php" target="_blank" rel="noopener">Alumni</a>
+        <a href="https://ue.edu.pk/contactus.php" target="_blank" rel="noopener">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="grid-canvas">
+    <section class="hero-wrap">
+      <div class="hero-shell inner-header" style="height:auto; min-height:360px;">
+        <div class="hero-notch-left">
+          <a href="index.html" class="brand"><img src="https://ue.edu.pk/images/logo.png" alt="University of Education Logo" class="brand-logo" /></a>
+        </div>
+        <nav class="hero-center-nav" aria-label="Primary Navigation">
+          <a href="about.html">About UE</a>
+          <a href="academics.html" class="is-current">Academics</a>
+          <a href="admissions.html">Admissions</a>
+          <a href="examination.html">Examination</a>
+          <a href="research.html">Research &amp; Campus Life</a>
+          <a href="news.html">News</a>
+        </nav>
+        <div class="hero-notch-right">
+          <a href="admissions.html" class="btn-notch-cta">Admissions 2027</a>
+          <a href="http://ums.ue.edu.pk/" target="_blank" rel="noopener" class="btn-notch-icon" aria-label="UMS Portal">&#8599;</a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About UE</a>
+          <a href="academics.html">Academics</a>
+          <a href="admissions.html">Admissions</a>
+          <a href="examination.html">Examination</a>
+          <a href="research.html">Research &amp; Campus Life</a>
+          <a href="news.html">News</a>
+        </div>
+
+        <div class="container inner-hero-body" style="padding-top:3rem;">
+          <div class="breadcrumb"><a href="index.html">Home</a> / <span>Academics</span></div>
+          <h1>Degree Programs, Divisions &amp; Constituent Campuses</h1>
+          <p>Explore undergraduate BS, graduate MS/MPhil, and PhD disciplines across 5 academic divisions and 9 campuses in Punjab.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section finder-section" id="program-finder">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-label">Program Explorer</span>
+            <h2>Find Your Degree Program</h2>
+          </div>
+          <a href="https://ue.edu.pk/course_outline.php" target="_blank" rel="noopener" class="btn-outline-sq">Scheme of Studies &rarr;</a>
+        </div>
+
+        <form class="finder-bar" id="programFinderForm">
+          <div class="finder-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="programSearchInput" placeholder="Search degree program (e.g. Computer Science, B.Ed, Physics, BBA)..." aria-label="Search degree program" />
+          </div>
+
+          <div class="custom-select" id="levelDropdown" data-value="all">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-label">All Programs</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="custom-select-menu" role="listbox">
+              <button type="button" class="custom-option is-selected" data-val="all">All Programs</button>
+              <button type="button" class="custom-option" data-val="bs">Bachelor / BS Programs (24)</button>
+              <button type="button" class="custom-option" data-val="adp">Post-ADP Programs (13)</button>
+              <button type="button" class="custom-option" data-val="ms">MS / MPhil Programs (17)</button>
+              <button type="button" class="custom-option" data-val="phd">PhD Programs (14)</button>
+            </div>
+          </div>
+
+          <div class="custom-select" id="campusDropdown" data-value="all">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-label">Campus: All 9 Campuses</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="custom-select-menu" role="listbox">
+              <button type="button" class="custom-option is-selected" data-val="all">Campus: All 9 Campuses</button>
+              <button type="button" class="custom-option" data-val="township">Township Campus, Lahore</button>
+              <button type="button" class="custom-option" data-val="bankroad">Bank Road Campus, Lahore</button>
+              <button type="button" class="custom-option" data-val="lowermall">Lower Mall Campus, Lahore</button>
+              <button type="button" class="custom-option" data-val="multan">Multan Campus</button>
+              <button type="button" class="custom-option" data-val="faisalabad">Faisalabad Campus</button>
+              <button type="button" class="custom-option" data-val="dgkhan">DG Khan Campus</button>
+              <button type="button" class="custom-option" data-val="vehari">Vehari Campus</button>
+              <button type="button" class="custom-option" data-val="jauharabad">Jauharabad Campus</button>
+              <button type="button" class="custom-option" data-val="attock">Attock Campus</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-green">Search</button>
+        </form>
+
+        <div class="finder-status-bar" id="finderStatusBar" style="display:none;">
+          <span id="finderStatusText"></span>
+          <button type="button" class="btn-reset-filter" id="resetFinderBtn">Reset Filters &times;</button>
+        </div>
+
+        <div class="discipline-grid-2x2" id="programCardsGrid">
+          <a href="#" class="discipline-card" data-discipline="cs">
+            <div class="discipline-card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span class="discipline-card-arrow">&#8599;</span>
+            </div>
+            <div>
+              <h3>CS &amp; Information Tech</h3>
+              <p>BS, Post-ADP &amp; MS in Computer Science &amp; IT</p>
+            </div>
+          </a>
+
+          <a href="#" class="discipline-card" data-discipline="education">
+            <div class="discipline-card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span class="discipline-card-arrow">&#8599;</span>
+            </div>
+            <div>
+              <h3>Teacher Education</h3>
+              <p>B.Ed (Hons), Secondary, MPhil &amp; PhD Education</p>
+            </div>
+          </a>
+
+          <a href="#" class="discipline-card" data-discipline="sciences">
+            <div class="discipline-card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12a15.3 15.3 0 0 1 10-4 15.3 15.3 0 0 1 10 4 15.3 15.3 0 0 1-10 4 15.3 15.3 0 0 1-10-4z"/></svg>
+              <span class="discipline-card-arrow">&#8599;</span>
+            </div>
+            <div>
+              <h3>Pure &amp; Natural Sciences</h3>
+              <p>Botany, Chemistry, Physics, Math &amp; Zoology</p>
+            </div>
+          </a>
+
+          <a href="#" class="discipline-card" data-discipline="business">
+            <div class="discipline-card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span class="discipline-card-arrow">&#8599;</span>
+            </div>
+            <div>
+              <h3>Business, Arts &amp; Humanities</h3>
+              <p>BBA, MBA, English, Urdu, History &amp; Economics</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="program-wheel-wrap" id="programWheelWrap" style="display:none;">
+          <div class="program-results-wheel" id="programResultsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section explore-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-label">Academic Structure</span>
+            <h2>5 Divisions &amp; 9 Campuses</h2>
+          </div>
+          <div class="tab-switch" role="tablist">
+            <button class="tab-btn is-active" data-tab="divisions" role="tab" aria-selected="true">Divisions (5)</button>
+            <button class="tab-btn" data-tab="campuses" role="tab" aria-selected="false">Campuses (9)</button>
+          </div>
+        </div>
+
+        <div class="cards-3 tab-grid is-active" id="tab-divisions">
+          <a href="https://ue.edu.pk/division.php?id=45" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/193-DASS.jpg');"><span class="place-tag">Lahore</span></div><div class="place-body"><h3>Division of Arts &amp; Social Sciences</h3><span>Explore Division &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/division.php?id=46" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/436-dost.jpg');"><span class="place-tag">Lahore</span></div><div class="place-body"><h3>Division of Science &amp; Technology</h3><span>Explore Division &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/division.php?id=61" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/387-doe.jpg');"><span class="place-tag">Lahore</span></div><div class="place-body"><h3>Division of Education</h3><span>Explore Division &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/division.php?id=208" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/DMAS1.jpeg');"><span class="place-tag">Lahore</span></div><div class="place-body"><h3>Division of Management &amp; Administrative Science</h3><span>Explore Division &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/division.php?id=209" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/DMAS1.jpeg');"><span class="place-tag">Lahore</span></div><div class="place-body"><h3>Division of Islamic &amp; Oriental Learning</h3><span>Explore Division &rarr;</span></div></a>
+        </div>
+
+        <div class="cards-3 tab-grid" id="tab-campuses">
+          <a href="https://ue.edu.pk/campus.php?id=40" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/957-tsp.jpg');"><span class="place-tag">Main Campus</span></div><div class="place-body"><h3>Township Campus, Lahore</h3><span>View Campus &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/campus.php?id=37" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/250-Ue_bank.JPG');"><span class="place-tag">Lahore</span></div><div class="place-body"><h3>Bank Road Campus, Lahore</h3><span>View Campus &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/campus.php?id=41" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/655-LMC.jpg');"><span class="place-tag">Lahore</span></div><div class="place-body"><h3>Lower Mall Campus, Lahore</h3><span>View Campus &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/campus.php?id=42" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/672-UE_Multan_Campus.jpg');"><span class="place-tag">South Punjab</span></div><div class="place-body"><h3>Multan Campus</h3><span>View Campus &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/campus.php?id=39" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/371-IMG-20180111-WA0003.jpg');"><span class="place-tag">Central Punjab</span></div><div class="place-body"><h3>Faisalabad Campus</h3><span>View Campus &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/campus.php?id=38" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/650-UE_DG_Khan.jpg');"><span class="place-tag">South Punjab</span></div><div class="place-body"><h3>DG Khan Campus</h3><span>View Campus &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/campus.php?id=11" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/494-VHR.jpeg');"><span class="place-tag">South Punjab</span></div><div class="place-body"><h3>Vehari Campus</h3><span>View Campus &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/campus.php?id=4" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/jbd-17-8-23.jpg');"><span class="place-tag">Central Punjab</span></div><div class="place-body"><h3>Jauharabad Campus</h3><span>View Campus &rarr;</span></div></a>
+          <a href="https://ue.edu.pk/campus.php?id=48" target="_blank" rel="noopener" class="place-card"><div class="place-img" style="background-image:url('https://ue.edu.pk/images/876-attocknew.jpg');"><span class="place-tag">North Punjab</span></div><div class="place-body"><h3>Attock Campus</h3><span>View Campus &rarr;</span></div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><div class="brand"><img src="https://ue.edu.pk/images/logo.png" alt="UE Logo" class="brand-logo" /></div><p>University of Education, Lahore — Empowering students across Punjab since 2002.</p></div>
+      <div><h4>University</h4><ul><li><a href="about.html">About UE</a></li><li><a href="https://ue.edu.pk/history.php" target="_blank" rel="noopener">History</a></li><li><a href="https://ue.edu.pk/vision.php" target="_blank" rel="noopener">Vision &amp; Mission</a></li><li><a href="https://ue.edu.pk/contactus.php" target="_blank" rel="noopener">Contact Us</a></li></ul></div>
+      <div><h4>Academics</h4><ul><li><a href="academics.html">Degree Programs</a></li><li><a href="admissions.html">Admissions 2027</a></li><li><a href="examination.html">Examination</a></li><li><a href="research.html">Research &amp; Life</a></li><li><a href="news.html">News</a></li></ul></div>
+      <div><h4>Governance &amp; Notices</h4><ul><li><a href="https://ue.edu.pk/careers.php" target="_blank" rel="noopener">Careers</a></li><li><a href="https://ue.edu.pk/rti.php" target="_blank" rel="noopener">RTI</a></li><li><a href="https://ue.edu.pk/qec" target="_blank" rel="noopener">QEC</a></li><li><a href="https://ue.edu.pk/downloads.php" target="_blank" rel="noopener">Downloads</a></li></ul></div>
+      <div><h4>Portals</h4><ul><li><a href="http://ums.ue.edu.pk/" target="_blank" rel="noopener">UMS Portal</a></li><li><a href="http://Lms.ue.edu.pk/" target="_blank" rel="noopener">LMS Portal</a></li><li><a href="http://centrallibrary.ue.edu.pk:8000/" target="_blank" rel="noopener">UE Central Library</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>&copy; 2026 University of Education, Lahore.</span></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University of Education, Lahore — Excellence Since 2002</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=44" />
+</head>
+<body>
+  <!-- Top Utility Bar (1-Click Access to LMS, UMS & Portals — ASU/Stanford Pattern) -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-links">
+        <a href="http://ums.ue.edu.pk/" target="_blank" rel="noopener">UMS Portal</a>
+        <a href="http://Lms.ue.edu.pk/" target="_blank" rel="noopener">LMS</a>
+        <a href="http://gmail.ue.edu.pk/" target="_blank" rel="noopener">UE Email</a>
+        <a href="http://centrallibrary.ue.edu.pk:8000/" target="_blank" rel="noopener">Central Library</a>
+      </div>
+      <div class="utility-right">
+        <button type="button" class="utility-notif-btn" id="openNotificationsBtn" aria-haspopup="dialog" aria-controls="notificationsModal">
+          <span class="notif-dot" aria-hidden="true"></span>
+          Notifications
+        </button>
+        <a href="https://ue.edu.pk/alumni.php" target="_blank" rel="noopener">Alumni</a>
+        <a href="https://ue.edu.pk/contactus.php" target="_blank" rel="noopener">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="grid-canvas">
+    <!-- 01. Hero Section with Integrated Notched 6-Category Header -->
+    <section class="hero-wrap">
+      <div class="hero-shell">
+        <!-- Top-Left White Notch (Logo Only) -->
+        <div class="hero-notch-left">
+          <a href="index.html" class="brand">
+            <img src="https://ue.edu.pk/images/logo.png" alt="University of Education Logo" class="brand-logo" />
+          </a>
+        </div>
+
+        <!-- Top-Center 6-Category Navigation -->
+        <nav class="hero-center-nav" aria-label="Primary Navigation">
+          <a href="about.html">About UE</a>
+          <a href="academics.html">Academics</a>
+          <a href="admissions.html">Admissions</a>
+          <a href="examination.html">Examination</a>
+          <a href="research.html">Research &amp; Campus Life</a>
+          <a href="news.html">News</a>
+        </nav>
+
+        <!-- Top-Right White Notch -->
+        <div class="hero-notch-right">
+          <a href="admissions.html" class="btn-notch-cta">Admissions 2027</a>
+          <a href="http://ums.ue.edu.pk/" target="_blank" rel="noopener" class="btn-notch-icon" aria-label="UMS Portal">&#8599;</a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-nav" id="mobileNav">
+          <a href="about.html">About UE</a>
+          <a href="academics.html">Academics</a>
+          <a href="admissions.html">Admissions</a>
+          <a href="examination.html">Examination</a>
+          <a href="research.html">Research &amp; Campus Life</a>
+          <a href="news.html">News</a>
+          <a href="http://ums.ue.edu.pk/" target="_blank" rel="noopener">UMS Portal</a>
+          <a href="http://Lms.ue.edu.pk/" target="_blank" rel="noopener">LMS</a>
+          <a href="admissions.html" class="mobile-cta">Admissions Spring 2027</a>
+        </div>
+
+        <!-- Hero Slides -->
+        <div class="hero-slides" id="heroSlides">
+          <article class="hero-slide is-active" style="background-image: url('images/hero-ue-gate.jpg'); background-position: center;">
+            <div class="hero-slide-controls">
+              <button class="sq-arrow" id="prevSlide" aria-label="Previous slide">&lsaquo;</button>
+              <button class="sq-arrow" id="nextSlide" aria-label="Next slide">&rsaquo;</button>
+            </div>
+          </article>
+
+          <article class="hero-slide" style="background-image: url('https://ue.edu.pk/images/Slider/Convocation27112520251127.jpg'); background-position: center;">
+            <div class="hero-bottom-badge">
+              <strong>10,296 Graduates</strong>
+              <span>12th Convocation &bull; Expo Centre Lahore</span>
+            </div>
+
+            <div class="hero-slide-controls">
+              <button class="sq-arrow prev-slide-btn" aria-label="Previous slide">&lsaquo;</button>
+              <button class="sq-arrow next-slide-btn" aria-label="Next slide">&rsaquo;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Interactive Program Finder -->
+    <section class="section finder-section" id="program-finder">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-label">Academics &bull; 1-Click Discovery</span>
+            <h2>Find Your Degree Program</h2>
+          </div>
+          <a href="https://ue.edu.pk/degreeprograms.php" target="_blank" rel="noopener" class="btn-outline-sq">Full Program Catalog &rarr;</a>
+        </div>
+
+        <form class="finder-bar" id="programFinderForm">
+          <div class="finder-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="programSearchInput" placeholder="Search degree program (e.g. Computer Science, B.Ed, Physics, BBA)..." aria-label="Search degree program" />
+          </div>
+
+          <div class="custom-select" id="levelDropdown" data-value="all">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-label">All Programs</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="custom-select-menu" role="listbox">
+              <button type="button" class="custom-option is-selected" data-val="all">All Programs</button>
+              <button type="button" class="custom-option" data-val="bs">Bachelor / BS Programs (24)</button>
+              <button type="button" class="custom-option" data-val="adp">Post-ADP Programs (13)</button>
+              <button type="button" class="custom-option" data-val="ms">MS / MPhil Programs (17)</button>
+              <button type="button" class="custom-option" data-val="phd">PhD Programs (14)</button>
+            </div>
+          </div>
+
+          <div class="custom-select" id="campusDropdown" data-value="all">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-label">Campus: All 9 Campuses</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="custom-select-menu" role="listbox">
+              <button type="button" class="custom-option is-selected" data-val="all">Campus: All 9 Campuses</button>
+              <button type="button" class="custom-option" data-val="township">Township Campus, Lahore</button>
+              <button type="button" class="custom-option" data-val="bankroad">Bank Road Campus, Lahore</button>
+              <button type="button" class="custom-option" data-val="lowermall">Lower Mall Campus, Lahore</button>
+              <button type="button" class="custom-option" data-val="multan">Multan Campus</button>
+              <button type="button" class="custom-option" data-val="faisalabad">Faisalabad Campus</button>
+              <button type="button" class="custom-option" data-val="dgkhan">DG Khan Campus</button>
+              <button type="button" class="custom-option" data-val="vehari">Vehari Campus</button>
+              <button type="button" class="custom-option" data-val="jauharabad">Jauharabad Campus</button>
+              <button type="button" class="custom-option" data-val="attock">Attock Campus</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-green">Search</button>
+        </form>
+
+        <div class="finder-status-bar" id="finderStatusBar" style="display:none;">
+          <span id="finderStatusText"></span>
+          <button type="button" class="btn-reset-filter" id="resetFinderBtn">Reset Filters &times;</button>
+        </div>
+
+        <div class="discipline-grid-2x2" id="programCardsGrid">
+          <a href="#" class="discipline-card" data-discipline="cs">
+            <div class="discipline-card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span class="discipline-card-arrow">&#8599;</span>
+            </div>
+            <div>
+              <h3>CS &amp; Information Tech</h3>
+              <p>BS, Post-ADP &amp; MS in Computer Science &amp; IT</p>
+            </div>
+          </a>
+
+          <a href="#" class="discipline-card" data-discipline="education">
+            <div class="discipline-card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span class="discipline-card-arrow">&#8599;</span>
+            </div>
+            <div>
+              <h3>Teacher Education</h3>
+              <p>B.Ed (Hons), Secondary, MPhil &amp; PhD Education</p>
+            </div>
+          </a>
+
+          <a href="#" class="discipline-card" data-discipline="sciences">
+            <div class="discipline-card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12a15.3 15.3 0 0 1 10-4 15.3 15.3 0 0 1 10 4 15.3 15.3 0 0 1-10 4 15.3 15.3 0 0 1-10-4z"/></svg>
+              <span class="discipline-card-arrow">&#8599;</span>
+            </div>
+            <div>
+              <h3>Pure &amp; Natural Sciences</h3>
+              <p>Botany, Chemistry, Physics, Math &amp; Zoology</p>
+            </div>
+          </a>
+
+          <a href="#" class="discipline-card" data-discipline="business">
+            <div class="discipline-card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span class="discipline-card-arrow">&#8599;</span>
+            </div>
+            <div>
+              <h3>Business, Arts &amp; Humanities</h3>
+              <p>BBA, MBA, BFA (Graphic Design &amp; Painting), English, Urdu &amp; Economics</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="program-wheel-wrap" id="programWheelWrap" style="display:none;">
+          <div class="program-results-wheel" id="programResultsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. UE at a Glance — Fast Facts & Stats -->
+    <section class="section glance-section" id="about">
+      <div class="container">
+        <div class="glance-top">
+          <div class="glance-copy">
+            <h2>A Tradition of Excellence Across Punjab</h2>
+          </div>
+
+          <div class="stats-grid-4">
+            <div class="stat-photo-card" style="background-image: url('https://ue.edu.pk/images/957-tsp.jpg');">
+              <div class="stat-glass-pill">
+                <div class="stat-num" data-target="29732" data-suffix="+">29,732+</div>
+                <span>Students enrolled</span>
+              </div>
+            </div>
+
+            <div class="stat-photo-card" style="background-image: url('https://ue.edu.pk/images/Slider/Convocation27112520251127.jpg');">
+              <div class="stat-glass-pill">
+                <div class="stat-num" data-target="10296" data-suffix="">10,296</div>
+                <span>Graduates</span>
+              </div>
+            </div>
+
+            <div class="stat-photo-card" style="background-image: url('https://ue.edu.pk/images/193-DASS.jpg');">
+              <div class="stat-glass-pill">
+                <div class="stat-num" data-target="527" data-suffix="+">527+</div>
+                <span>Faculty members</span>
+              </div>
+            </div>
+
+            <div class="stat-photo-card" style="background-image: url('images/hero-ue-gate.jpg');">
+              <div class="stat-glass-pill">
+                <div class="stat-num" data-target="9" data-suffix="">9</div>
+                <span>Campuses</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Achievers & Alumni Stories -->
+    <section class="section achievers-section" id="achievers">
+      <div class="container">
+        <div class="alumni-split">
+          <div class="alumni-left">
+            <h2>
+              Learn.<br />
+              Achieve.<br />
+              Inspire.
+            </h2>
+            <p class="alumni-left-sub">Real UE graduates making an impact across software engineering, civil service, and global research.</p>
+            <a href="https://ue.edu.pk/alumni.php" target="_blank" rel="noopener" class="alumni-cta-box">
+              <span>Explore Alumni Stories</span>
+              <span class="alumni-cta-go">Go</span>
+            </a>
+          </div>
+
+          <div class="alumni-accordion">
+            <article class="alumni-card" style="background-image: url('images/alumni-1.jpg');">
+              <div class="alumni-collapsed-label">Tech &amp; Startups</div>
+              <div class="alumni-expanded-row">
+                <div>
+                  <h3>Software Engineer<br />&amp; Founder</h3>
+                  <div class="alumni-role">Township Campus</div>
+                </div>
+                <div class="alumni-metric">
+                  <strong>BS CS</strong>
+                  <span>ALUMNI</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="alumni-card" style="background-image: url('images/alumni-2.jpg');">
+              <div class="alumni-collapsed-label">Civil Service</div>
+              <div class="alumni-expanded-row">
+                <div>
+                  <h3>CSS Qualifier<br />&amp; Lecturer</h3>
+                  <div class="alumni-role">Bank Road Campus</div>
+                </div>
+                <div class="alumni-metric">
+                  <strong>M.Phil</strong>
+                  <span>ALUMNI</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="alumni-card" style="background-image: url('images/alumni-3.jpg');">
+              <div class="alumni-collapsed-label">Global Research</div>
+              <div class="alumni-expanded-row">
+                <div>
+                  <h3>International<br />Research Fellow</h3>
+                  <div class="alumni-role">Division of S&amp;T</div>
+                </div>
+                <div class="alumni-metric">
+                  <strong>PhD</strong>
+                  <span>ALUMNI</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="alumni-card" style="background-image: url('images/alumni-4.jpg');">
+              <div class="alumni-collapsed-label">Business &amp; Finance</div>
+              <div class="alumni-expanded-row">
+                <div>
+                  <h3>Corporate Finance<br />&amp; Banking Lead</h3>
+                  <div class="alumni-role">Multan Campus</div>
+                </div>
+                <div class="alumni-metric">
+                  <strong>BBA</strong>
+                  <span>ALUMNI</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Scholarships & Financial Aid -->
+    <section class="section scholarships-section" id="scholarships">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-label">Affordability &amp; Merit</span>
+            <h2>Scholarships &amp; Financial Aid</h2>
+          </div>
+          <a href="https://ue.edu.pk/fao/scholarships.php" target="_blank" rel="noopener" class="btn-outline-sq">All Scholarships &rarr;</a>
+        </div>
+
+        <div class="cards-4 poster-grid">
+          <a href="https://ue.edu.pk/fao/scholarships.php" target="_blank" rel="noopener" class="scholarship-poster poster-image" aria-label="UEMBS Merit Scholarship — More Details" style="background-image: url('images/scholarship-uembs.jpg?v=2');">
+            <span class="poster-cta poster-cta-float">More Details &rarr;</span>
+          </a>
+
+          <a href="https://www.peef.org.pk/" target="_blank" rel="noopener" class="scholarship-poster poster-image" aria-label="PEEF Scholarships — More Details" style="background-image: url('images/scholarship-peef.jpg?v=3');">
+            <span class="poster-cta poster-cta-float">More Details &rarr;</span>
+          </a>
+
+          <a href="https://ue.edu.pk/financialast.php" target="_blank" rel="noopener" class="scholarship-poster poster-image" aria-label="10% Need-Based Quota Scholarship — More Details" style="background-image: url('images/scholarship-need.jpg?v=3');">
+            <span class="poster-cta poster-cta-float">More Details &rarr;</span>
+          </a>
+
+          <a href="https://ue.edu.pk/ehsaas.php" target="_blank" rel="noopener" class="scholarship-poster poster-image" aria-label="Ehsaas Undergraduate Scholarship — More Details" style="background-image: url('images/scholarship-ehsaas.jpg?v=2');">
+            <span class="poster-cta poster-cta-float">More Details &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Academic Divisions (5) & Campuses (9) -->
+    <section class="section explore-section" id="explore">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-label">Academic Structure</span>
+            <h2>Divisions &amp; Campuses Across Punjab</h2>
+          </div>
+          <div class="tab-switch" role="tablist" aria-label="Filter Campuses or Divisions">
+            <span class="tab-glider" id="tabGlider" aria-hidden="true"></span>
+            <button class="tab-btn is-active" data-tab="campuses" role="tab" aria-selected="true">Campuses (9)</button>
+            <button class="tab-btn" data-tab="divisions" role="tab" aria-selected="false">Divisions (5)</button>
+          </div>
+        </div>
+
+        <div class="cards-3 tab-grid" id="tab-divisions">
+          <a href="https://ue.edu.pk/division.php?id=45" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('https://ue.edu.pk/images/193-DASS.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Arts &amp; Social Sciences</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Fine Arts, Graphic Design, English, Economics &amp; History in Lahore.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 12</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg> LHR</span>
+                </div>
+                <span class="place-pill-btn">Explore +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/division.php?id=46" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('https://ue.edu.pk/images/436-dost.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Science &amp; Technology</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Computer Science, IT, Chemistry, Physics, Math, Botany &amp; Zoology.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 24</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg> LHR</span>
+                </div>
+                <span class="place-pill-btn">Explore +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/division.php?id=61" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('https://ue.edu.pk/images/387-doe.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Division of Education</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">B.Ed. (Hons), Special Education, Leadership &amp; Sports Sciences.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 14</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg> LHR</span>
+                </div>
+                <span class="place-pill-btn">Explore +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/division.php?id=208" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('https://ue.edu.pk/images/DMAS1.jpeg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Management &amp; Admin Science</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">BBA, MBA, Business Analytics, Finance &amp; Public Administration.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 10</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg> LHR</span>
+                </div>
+                <span class="place-pill-btn">Explore +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/division.php?id=209" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('https://ue.edu.pk/images/DMAS1.jpeg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Islamic &amp; Oriental Learning</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">BS, Post-ADP, MPhil &amp; PhD programs in Urdu &amp; Islamic Studies.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 8</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg> LHR</span>
+                </div>
+                <span class="place-pill-btn">Explore +</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="cards-3 tab-grid is-active" id="tab-campuses">
+          <a href="https://ue.edu.pk/campus.php?id=40" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('images/campus-township.jpg?v=2');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Township Campus, Lahore</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Main university seat offering undergraduate, MPhil &amp; PhD degrees.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 52</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Main</span>
+                </div>
+                <span class="place-pill-btn">View +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/campus.php?id=37" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('images/campus-bankroad.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Bank Road Campus, Lahore</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Historic women's campus specializing in sciences, arts &amp; education.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 30</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> LHR</span>
+                </div>
+                <span class="place-pill-btn">View +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/campus.php?id=41" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('images/campus-lowermall.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Lower Mall Campus, Lahore</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Renowned heritage campus for humanities, business &amp; fine arts.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 28</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> LHR</span>
+                </div>
+                <span class="place-pill-btn">View +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/campus.php?id=42" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('images/campus-multan.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Multan Campus</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Serving Southern Punjab with programs in CS, sciences &amp; education.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 26</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> South</span>
+                </div>
+                <span class="place-pill-btn">View +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/campus.php?id=39" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('images/campus-faisalabad.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Faisalabad Campus</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Central Punjab hub for natural sciences, business &amp; teacher training.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 22</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> FSD</span>
+                </div>
+                <span class="place-pill-btn">View +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/campus.php?id=38" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('images/campus-dgkhan.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>DG Khan Campus</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Expanding accessible higher education across Dera Ghazi Khan.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 18</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> DGK</span>
+                </div>
+                <span class="place-pill-btn">View +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/campus.php?id=11" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('images/campus-vehari.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Vehari Campus</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Modern regional campus for IT, sciences, English &amp; education.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 17</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> VHR</span>
+                </div>
+                <span class="place-pill-btn">View +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/campus.php?id=4" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('images/campus-jauharabad.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Jauharabad Campus</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">Serving Khushab region with degree programs across 5 divisions.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 15</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> JBD</span>
+                </div>
+                <span class="place-pill-btn">View +</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://ue.edu.pk/campus.php?id=48" target="_blank" rel="noopener" class="place-card">
+            <div class="place-img" style="background-image: url('images/campus-attock.jpg');"></div>
+            <div class="place-body">
+              <div class="place-title-row">
+                <h3>Attock Campus</h3>
+                <svg class="place-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3 1 3.1 2.9 1.4-.9 3.1.9 3.1-2.9 1.4-1 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-1-3.1-2.9-1.4.9-3.1-.9-3.1 2.9-1.4 1-3.1 3.2.3L12 2zm-1.2 13.2l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4 3 3z"/></svg>
+              </div>
+              <p class="place-desc">North Punjab campus offering BS &amp; B.Ed. degrees in Attock.</p>
+              <div class="place-footer">
+                <div class="place-metrics">
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> 15</span>
+                  <span class="place-metric"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ATK</span>
+                </div>
+                <span class="place-pill-btn">View +</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Facilities & Campus Life -->
+    <section class="section facilities-section" id="facilities">
+      <div class="container">
+        <div class="facility-banner" style="background-image: url('https://ue.edu.pk/images/957-tsp.jpg');">
+          <div class="facility-scrim"></div>
+          <div class="facility-top">
+            <div>
+              <span class="facility-kicker">Our Facilities &bull; Central Library</span>
+              <h2>Exceptional Facilities Designed to Support Learning, Research, and Discovery</h2>
+            </div>
+            <div class="facility-meta">
+              <strong>UE Central Library</strong>
+              <p>Access to HEC Digital Library, peer-reviewed research journals, and quiet study spaces across all campuses.</p>
+              <a href="http://centrallibrary.ue.edu.pk:8000/" target="_blank" rel="noopener" class="btn-facility">Open Library Catalog &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-4 campus-life-grid">
+          <a href="https://ue.edu.pk/toastmasters.php" target="_blank" rel="noopener" class="clean-card">
+            <span class="card-badge">Club</span>
+            <h3>UE Toastmasters Club</h3>
+            <p>Public speaking, debate, and student leadership development.</p>
+            <span class="card-link">Learn More &rarr;</span>
+          </a>
+
+          <a href="https://ue.edu.pk/office.php?id=128" target="_blank" rel="noopener" class="clean-card">
+            <span class="card-badge">Athletics</span>
+            <h3>Directorate of Sports</h3>
+            <p>Inter-campus tournaments, grounds, and athletics programs.</p>
+            <span class="card-link">Learn More &rarr;</span>
+          </a>
+
+          <a href="https://www.ue.edu.pk/kjm.php" target="_blank" rel="noopener" class="clean-card">
+            <span class="card-badge">Youth Hub</span>
+            <h3>Kamyab Jawan Markaz</h3>
+            <p>Youth skill development, startups, and career counseling.</p>
+            <span class="card-link">Learn More &rarr;</span>
+          </a>
+
+          <a href="https://ue.edu.pk/wdc" target="_blank" rel="noopener" class="clean-card">
+            <span class="card-badge">Support</span>
+            <h3>Women Dev &amp; Day Care</h3>
+            <p>Women Development Centre and Campus Day Care facilities.</p>
+            <span class="card-link">Learn More &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Research (ORIC / JRRE) & News Updates -->
+    <section class="section news-section" id="news">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-label">Campus Pulse &amp; Research</span>
+            <h2>ORIC, Research &amp; News Updates</h2>
+          </div>
+          <a href="https://ue.edu.pk/newsall.php" target="_blank" rel="noopener" class="btn-outline-sq">View All News &rarr;</a>
+        </div>
+
+        <div class="cards-2 research-highlight-row">
+          <a href="https://ue.edu.pk/oric/" target="_blank" rel="noopener" class="clean-card card-accent-green">
+            <span class="card-badge">Research</span>
+            <h3>Office of Research, Innovation &amp; Commercialization (ORIC)</h3>
+            <p>Driving funded research grants, faculty innovation, and industry-academia linkages across UE.</p>
+            <span class="card-link">Explore ORIC &rarr;</span>
+          </a>
+
+          <a href="https://ue.edu.pk/jrre/" target="_blank" rel="noopener" class="clean-card card-accent-green">
+            <span class="card-badge">Journal</span>
+            <h3>Journal of Research &amp; Reflections in Education (JRRE)</h3>
+            <p>UE's peer-reviewed academic journal advancing educational research and pedagogy.</p>
+            <span class="card-link">Read Publications &rarr;</span>
+          </a>
+        </div>
+
+        <div class="cards-4">
+          <a href="https://ue.edu.pk/news.php?id=293" target="_blank" rel="noopener" class="clean-card">
+            <span class="card-badge">PhD Defense</span>
+            <h3>Public Defense Examination of PhD Urdu</h3>
+            <p>Mr. Adnan Ahmad Khan and Mr. Rana Hannan Mahmood — public thesis defense announcement.</p>
+            <span class="card-link">Read Details &rarr;</span>
+          </a>
+
+          <a href="https://ue.edu.pk/news.php?id=292" target="_blank" rel="noopener" class="clean-card">
+            <span class="card-badge">PhD Defense</span>
+            <h3>Public Defense Examination of PhD Management Sciences</h3>
+            <p>Ms. Ayesha Bashir — Division of Management &amp; Administrative Science thesis defense.</p>
+            <span class="card-link">Read Details &rarr;</span>
+          </a>
+
+          <a href="https://ue.edu.pk/news.php?id=291" target="_blank" rel="noopener" class="clean-card">
+            <span class="card-badge">PhD Defense</span>
+            <h3>Public Defense Examination of PhD English (Linguistics)</h3>
+            <p>Mr. Azhar Munir Bhatti — public examination notice from the Department of English.</p>
+            <span class="card-link">Read Details &rarr;</span>
+          </a>
+
+          <a href="https://ue.edu.pk/news.php?id=290" target="_blank" rel="noopener" class="clean-card">
+            <span class="card-badge">PhD Defense</span>
+            <h3>Public Defense Examination of PhD Botany</h3>
+            <p>Ms. Hira Ijaz — Division of Science &amp; Technology research thesis examination.</p>
+            <span class="card-link">Read Details &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 09. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="https://ue.edu.pk/images/logo.png" alt="UE Logo" class="brand-logo" />
+        </div>
+        <p>University of Education, Lahore — Empowering students across Punjab with accessible, research-driven higher education since 2002.</p>
+      </div>
+
+      <div>
+        <h4>University</h4>
+        <ul>
+          <li><a href="https://ue.edu.pk/history.php" target="_blank" rel="noopener">History</a></li>
+          <li><a href="https://ue.edu.pk/vision.php" target="_blank" rel="noopener">Vision &amp; Mission</a></li>
+          <li><a href="https://ue.edu.pk/vcmessage.php" target="_blank" rel="noopener">VC Message</a></li>
+          <li><a href="https://ue.edu.pk/services.php" target="_blank" rel="noopener">Facilities &amp; Services</a></li>
+          <li><a href="https://ue.edu.pk/contactus.php" target="_blank" rel="noopener">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Academics</h4>
+        <ul>
+          <li><a href="https://ue.edu.pk/degreeprograms.php" target="_blank" rel="noopener">Degree Programs</a></li>
+          <li><a href="https://ue.edu.pk/course_outline.php" target="_blank" rel="noopener">Scheme of Studies</a></li>
+          <li><a href="https://www.ue.edu.pk/admissions/2027/" target="_blank" rel="noopener">Admissions 2027</a></li>
+          <li><a href="https://ue.edu.pk/fao/scholarships.php" target="_blank" rel="noopener">Scholarships</a></li>
+          <li><a href="https://ue.edu.pk/convocation/2026/" target="_blank" rel="noopener">Convocation</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Governance &amp; Notices</h4>
+        <ul>
+          <li><a href="https://ue.edu.pk/careers.php" target="_blank" rel="noopener">Careers</a></li>
+          <li><a href="https://ue.edu.pk/rti.php" target="_blank" rel="noopener">RTI</a></li>
+          <li><a href="https://ue.edu.pk/qec" target="_blank" rel="noopener">QEC</a></li>
+          <li><a href="https://ue.edu.pk/advertisements.php" target="_blank" rel="noopener">Advertisements</a></li>
+          <li><a href="https://ue.edu.pk/downloads.php" target="_blank" rel="noopener">Downloads</a></li>
+          <li><a href="https://ue.edu.pk/ruleandregulations.php" target="_blank" rel="noopener">Rules &amp; Regulations</a></li>
+          <li><a href="https://ue.edu.pk/community.php" target="_blank" rel="noopener">Community Services</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Portals</h4>
+        <ul>
+          <li><a href="http://ums.ue.edu.pk/" target="_blank" rel="noopener">UMS Portal</a></li>
+          <li><a href="http://Lms.ue.edu.pk/" target="_blank" rel="noopener">LMS Portal</a></li>
+          <li><a href="http://centrallibrary.ue.edu.pk:8000/" target="_blank" rel="noopener">UE Central Library</a></li>
+          <li><a href="http://dv.ue.edu.pk/auth/" target="_blank" rel="noopener">Publication Management</a></li>
+          <li><a href="https://ue.edu.pk/uetech/" target="_blank" rel="noopener">Employee Portal</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 University of Education, Lahore.</span>
+      <div class="social-row">
+        <a href="https://www.facebook.com/ue.edu.pk.official/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.linkedin.com/school/ue-edu-pk/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/c/UniversityofEducation" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/university_of_education_lahore/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Official Notifications Panel Modal -->
+  <div class="notif-backdrop" id="notificationsModal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle" aria-hidden="true">
+    <div class="notif-dialog">
+      <div class="notif-header">
+        <div class="notif-header-title">
+          <span class="notif-badge">Official Notice Board</span>
+          <h2 id="notifModalTitle">Notifications</h2>
+        </div>
+        <button type="button" class="notif-close" id="closeNotificationsBtn" aria-label="Close Notifications">&times;</button>
+      </div>
+
+      <div class="notif-body">
+        <div class="notif-hero-cta">
+          <a href="admissions.html" class="notif-admissions-btn">Admissions Open Spring 2027 &rarr;</a>
+        </div>
+
+        <div class="notif-list">
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">Digital Learning &amp; Skills Enrichment Initiative DLSEI 3.0 - Cohort 4</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">Hiring of Research Assistants Under HEC Project</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">Hiring of PhD Research Student &amp; Short-Term Personnel Under HEC Project</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">13th Convocation 2026 — Venue, Dates &amp; Details</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">Lists of Paid Applicants for Teaching Posts Advertised on 20.06.2026</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">Call for Mentors and Mentees</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">Institutional Facilitation of Chief Minister Punjab Initiative (Talk 2 CM)</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">December-2025 Teaching &amp; Non-Teaching Applicants</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">Marks Criteria for the Award of Shield for &ldquo;Best University Student&rdquo; Category</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">Final Merit List — Prime Minister&rsquo;s Youth Laptop Scheme Phase-IV</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://ue.edu.pk/index.php" target="_blank" rel="noopener" class="notif-item">
+            <span class="notif-text">Chief Minister&rsquo;s Laptop &amp; Honhaar Scholarship Ceremony 2025 Highlights</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="#scholarships" class="notif-item notif-scroll-link">
+            <span class="notif-text">List of All Scholarships</span>
+            <span class="notif-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating UE University Assistant Chatbox -->
+  <div class="ue-chat-widget" id="ueChatWidget">
+    <div class="ue-chat-panel" id="ueChatPanel" role="dialog" aria-label="UE University Assistant" aria-hidden="true">
+      <div class="ue-chat-header">
+        <div class="ue-chat-title">
+          <img src="https://ue.edu.pk/images/logo.png" alt="" class="ue-chat-avatar" />
+          <div>
+            <h3>UE Assistant</h3>
+            <p>University of Education</p>
+          </div>
+        </div>
+        <div class="ue-chat-head-actions">
+          <button type="button" class="ue-chat-close" id="ueChatClose" aria-label="Close Chat">&times;</button>
+        </div>
+      </div>
+
+      <div class="ue-chat-messages" id="ueChatMessages">
+        <div class="ue-chat-empty" id="ueChatEmpty">
+          <h4>How can I help you<br />today?</h4>
+        </div>
+      </div>
+
+      <div class="ue-chat-chips" id="ueChatChips">
+        <button type="button" class="chat-chip" data-q="What scholarships are available?">Scholarships</button>
+        <button type="button" class="chat-chip" data-q="List all 9 UE campuses">9 Campuses</button>
+        <button type="button" class="chat-chip" data-q="Tell me about Spring 2027 admissions">Admissions 2027</button>
+        <button type="button" class="chat-chip" data-q="Do you offer BS Computer Science?">BS CS</button>
+      </div>
+
+      <form class="ue-chat-form" id="ueChatForm">
+        <div class="ue-chat-input-pill">
+          <input type="text" id="ueChatInput" placeholder="Ask about UE programs, campuses..." autocomplete="off" aria-label="Ask a question about UE" />
+          <button type="submit" class="ue-chat-send" aria-label="Send message">&uarr;</button>
+        </div>
+      </form>
+    </div>
+
+    <button type="button" class="ue-chat-toggle" id="ueChatToggle" aria-expanded="false" aria-controls="ueChatPanel">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Ask UE</span>
+    </button>
+  </div>
+
+  <script src="script.js?v=15"></script>
+</body>
+</html>
