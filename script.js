@@ -465,21 +465,28 @@ document.addEventListener("DOMContentLoaded", () => {
     statEls.forEach((el) => statObserver.observe(el));
   }
 
-  // Staggered Scroll-In Reveal for Discipline Pills
+  // Staggered Scroll-In Reveal for Discipline Pills (Replays on each scroll visit)
   if (disciplineGrid) {
     if ("IntersectionObserver" in window) {
+      let pillSettleTimer = null;
       const pillObserver = new IntersectionObserver(
-        (entries, obs) => {
+        (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            disciplineGrid.classList.add("is-visible");
-            setTimeout(() => {
-              disciplineGrid.classList.add("is-animated");
-            }, 1650);
-            obs.unobserve(entry.target);
+            if (entry.isIntersecting) {
+              clearTimeout(pillSettleTimer);
+              disciplineGrid.classList.remove("is-animated", "is-visible");
+              disciplineGrid.getBoundingClientRect();
+              disciplineGrid.classList.add("is-visible");
+              pillSettleTimer = setTimeout(() => {
+                disciplineGrid.classList.add("is-animated");
+              }, 1650);
+            } else {
+              clearTimeout(pillSettleTimer);
+              disciplineGrid.classList.remove("is-visible", "is-animated");
+            }
           });
         },
-        { threshold: 0.18 }
+        { threshold: 0.12 }
       );
       pillObserver.observe(disciplineGrid);
     } else {
@@ -487,22 +494,29 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Staggered Scroll-In Reveal for Scholarship Posters
+  // Staggered Scroll-In Reveal for Scholarship Posters (Replays on each scroll visit)
   const posterGrid = document.querySelector(".poster-grid");
   if (posterGrid) {
     if ("IntersectionObserver" in window) {
+      let posterSettleTimer = null;
       const posterObserver = new IntersectionObserver(
-        (entries, obs) => {
+        (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            posterGrid.classList.add("is-visible");
-            setTimeout(() => {
-              posterGrid.classList.add("is-settled");
-            }, 1300);
-            obs.unobserve(entry.target);
+            if (entry.isIntersecting) {
+              clearTimeout(posterSettleTimer);
+              posterGrid.classList.remove("is-settled", "is-visible");
+              posterGrid.getBoundingClientRect();
+              posterGrid.classList.add("is-visible");
+              posterSettleTimer = setTimeout(() => {
+                posterGrid.classList.add("is-settled");
+              }, 1300);
+            } else {
+              clearTimeout(posterSettleTimer);
+              posterGrid.classList.remove("is-visible", "is-settled");
+            }
           });
         },
-        { threshold: 0.15 }
+        { threshold: 0.12 }
       );
       posterObserver.observe(posterGrid);
     } else {
@@ -686,4 +700,16 @@ document.addEventListener("DOMContentLoaded", () => {
       handleUserQuestion(chip.dataset.q || chip.textContent || "");
     });
   });
+
+  // Alumni Accordion: reliable hover/tap expansion on all 4 cards
+  const alumniCards = document.querySelectorAll(".alumni-accordion .alumni-card");
+  if (alumniCards.length) {
+    const setExpandedAlumni = (target) => {
+      alumniCards.forEach((c) => c.classList.toggle("is-expanded", c === target));
+    };
+    alumniCards.forEach((card) => {
+      card.addEventListener("mouseenter", () => setExpandedAlumni(card));
+      card.addEventListener("click", () => setExpandedAlumni(card));
+    });
+  }
 });

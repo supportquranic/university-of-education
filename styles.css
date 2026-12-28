@@ -371,9 +371,11 @@ body.notif-open {
   flex-direction: column;
   align-items: flex-end;
   gap: 0.75rem;
+  pointer-events: none;
 }
 
 .ue-chat-toggle {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -617,15 +619,15 @@ body.notif-open {
   align-items: center;
   gap: 0.45rem;
   padding: 0.28rem 0.32rem 0.28rem 0.95rem;
-  border: 1px solid rgba(16, 34, 25, 0.16);
+  border: none;
   background: var(--white);
   border-radius: 999px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(16, 34, 25, 0.06);
+  transition: box-shadow 0.2s ease;
 }
 
 .ue-chat-input-pill:focus-within {
-  border-color: var(--ue-600);
-  box-shadow: 0 4px 14px rgba(43, 87, 64, 0.1);
+  box-shadow: 0 6px 18px rgba(16, 34, 25, 0.11);
 }
 
 .ue-chat-input-pill input {
@@ -2198,18 +2200,18 @@ body.utility-open .hero-shell:not(.inner-header) {
 }
 
 /* Active / Expanded state */
-.alumni-accordion:not(:hover) .alumni-card:first-child,
+.alumni-card.is-expanded,
 .alumni-card:hover {
   flex: 2.6;
   box-shadow: 0 18px 40px rgba(16, 34, 25, 0.2);
 }
 
-.alumni-accordion:not(:hover) .alumni-card:first-child .alumni-collapsed-label,
+.alumni-card.is-expanded .alumni-collapsed-label,
 .alumni-card:hover .alumni-collapsed-label {
   display: none;
 }
 
-.alumni-accordion:not(:hover) .alumni-card:first-child .alumni-expanded-row,
+.alumni-card.is-expanded .alumni-expanded-row,
 .alumni-card:hover .alumni-expanded-row {
   opacity: 1;
   max-height: 140px;
