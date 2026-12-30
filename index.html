@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=47" />
+  <link rel="stylesheet" href="styles.css?v=51" />
 </head>
 <body>
   <!-- Top Utility Bar (1-Click Access to LMS, UMS & Portals — ASU/Stanford Pattern) -->
@@ -151,8 +151,9 @@
         </form>
 
         <div class="finder-status-bar" id="finderStatusBar" style="display:none;">
-          <span id="finderStatusText"></span>
-          <button type="button" class="btn-reset-filter" id="resetFinderBtn">Reset Filters &times;</button>
+          <button type="button" class="btn-reset-filter" id="resetFinderBtn" title="Back to disciplines" aria-label="Back to disciplines">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </button>
         </div>
 
         <div class="discipline-grid-2x2" id="programCardsGrid">
@@ -921,6 +922,6 @@
     </button>
   </div>
 
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

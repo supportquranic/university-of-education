@@ -142,7 +142,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const wheelWrap = document.getElementById("programWheelWrap");
   const resultsGrid = document.getElementById("programResultsGrid");
   const statusBar = document.getElementById("finderStatusBar");
-  const statusText = document.getElementById("finderStatusText");
   const resetBtn = document.getElementById("resetFinderBtn");
 
   let activeDiscipline = "all";
@@ -182,6 +181,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (resultsGrid) {
+    let wheelIndex = 0;
+    let wheelLockUntil = 0;
+
     resultsGrid.addEventListener(
       "scroll",
       () => {
@@ -189,6 +191,32 @@ document.addEventListener("DOMContentLoaded", () => {
         requestAnimationFrame(updateWheelPerspective);
       },
       { passive: true }
+    );
+
+    resultsGrid.addEventListener(
+      "wheel",
+      (e) => {
+        const items = Array.from(resultsGrid.querySelectorAll(".wheel-item"));
+        if (!items.length || Math.abs(e.deltaY) < 4) return;
+
+        const dir = e.deltaY > 0 ? 1 : -1;
+        const currentIdx = items.findIndex((it) => it.classList.contains("is-center"));
+        const baseIdx = currentIdx >= 0 ? currentIdx : wheelIndex;
+        const nextIdx = baseIdx + dir;
+
+        if (nextIdx < 0 || nextIdx >= items.length) return;
+
+        e.preventDefault();
+        const now = performance.now();
+        if (now < wheelLockUntil) return;
+        wheelLockUntil = now + 110;
+        wheelIndex = nextIdx;
+
+        const target = items[nextIdx];
+        const targetTop = target.offsetTop - (resultsGrid.clientHeight - target.offsetHeight) / 2;
+        resultsGrid.scrollTo({ top: targetTop, behavior: "smooth" });
+      },
+      { passive: false }
     );
   }
 
@@ -258,7 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (wheelWrap) wheelWrap.style.display = "block";
     if (statusBar) {
       statusBar.style.display = "flex";
-      statusText.textContent = `Showing ${matches.length} official UE degree program${matches.length === 1 ? "" : "s"} — scroll to browse`;
     }
 
     if (!matches.length) {
@@ -303,6 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       resultsGrid.scrollTop = 0;
     }
+    updateWheelPerspective();
     requestAnimationFrame(updateWheelPerspective);
   }
 

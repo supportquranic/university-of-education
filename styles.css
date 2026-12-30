@@ -1614,26 +1614,33 @@ body.utility-open .hero-shell:not(.inner-header) {
 }
 
 .finder-status-bar {
+  max-width: 900px;
+  margin: 0.25rem auto 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.15rem;
-  font-size: 0.84rem;
-  color: var(--ink-600);
-  gap: 1rem;
-  flex-wrap: wrap;
+  justify-content: flex-start;
 }
 
 .btn-reset-filter {
+  width: 38px;
+  height: 38px;
+  padding: 0;
   border: 1px solid var(--line-200);
   background: var(--white);
   color: var(--ue-700);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.42rem 0.95rem;
-  border-radius: 999px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
   cursor: pointer;
+  box-shadow: 0 4px 12px rgba(16, 34, 25, 0.06);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-reset-filter:hover {
+  background: var(--ue-600);
+  color: var(--white);
+  border-color: var(--ue-600);
+  transform: translateX(-2px);
 }
 
 /* Interactive Discipline Stacked Pills (Clean Spacing, Pop-Up in Place) */
@@ -1789,11 +1796,6 @@ body.utility-open .hero-shell:not(.inner-header) {
   }
 }
 
-.btn-reset-filter:hover {
-  border-color: var(--ue-600);
-  background: var(--ue-50);
-}
-
 /* Interactive Scroll-Wheel Program Stack */
 .program-wheel-wrap {
   position: relative;
@@ -1801,38 +1803,19 @@ body.utility-open .hero-shell:not(.inner-header) {
   max-width: 900px;
   margin: 0.5rem auto 0;
   padding: 0.5rem 0;
-}
-
-.program-wheel-wrap::before,
-.program-wheel-wrap::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 40px;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.program-wheel-wrap::before {
-  top: 0;
-  background: linear-gradient(to bottom, var(--white), rgba(255, 255, 255, 0));
-}
-
-.program-wheel-wrap::after {
-  bottom: 0;
-  background: linear-gradient(to top, var(--white), rgba(255, 255, 255, 0));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
 }
 
 .program-results-wheel {
   position: relative;
   height: 350px;
   overflow-y: auto;
-  padding: 135px 1.25rem;
+  padding: 135px 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
   scrollbar-width: none;
 }
 
